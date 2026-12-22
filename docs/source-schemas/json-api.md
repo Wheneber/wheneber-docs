@@ -58,9 +58,11 @@ Do not use `JsonApi` when equivalent ICS or RSS feeds already provide the same d
 
 Add these only when needed:
 
-- `pipeline.calendar.fetch.pagination` for page/offset/cursor APIs
+- `pipeline.calendar.fetch.pagination` for page-number APIs, or for APIs that take a date range
+  (see [Date-window pagination](#date-window-pagination))
 - `pipeline.calendar.fetch.authentication` for bearer/api-key/basic auth
 - `pipeline.calendar.fetch.requestHeaders` for required headers
+- `pipeline.calendar.parser.responseTransforms` for shaping split date/time fields
 
 ### Anonymous JSON POST calendars
 
@@ -90,7 +92,8 @@ calendars or code-owned adapters are rejected, not silently converted to GET.
 
 This is a `pipeline.calendar.fetch` fragment. The same method and literal body
 are used for the initial request and each query-parameter pagination request;
-page/offset/cursor values are **not** inserted into the body. Each attempt
+page numbers are **not** inserted into the body. Date-window pagination is the
+one exception: it fills `{start}`, `{end}` and `{days}` in body string values. Each attempt
 creates a fresh request and content. POST endpoints must be read-only event
 queries safe to repeat: workers may retry a failed run. No automatic POST retry
 or write-operation semantics are introduced.
@@ -98,8 +101,9 @@ or write-operation semantics are introduced.
 Bodies are bounded to 16384 bytes of compact UTF-8 JSON, depth 8 (root object at
 depth 1), and 1024 nodes including containers and nulls. Size/depth/node limits
 are runtime/admission checks, not fully expressible in JSON Schema.
-Values are literal; date templates, bootstrap discovery, and body batching are
-not supported. Do not submit permanently fixed dates as rolling coverage.
+Values are literal apart from date-window placeholders; bootstrap discovery and
+body batching are not supported. Do not submit permanently fixed dates as rolling
+coverage: use date-window pagination instead.
 
 Community preview and submission accept safe anonymous JSON bodies but still
 reject request headers, authentication, nested credential-like keys, and unsafe
@@ -109,7 +113,68 @@ Embedded literal-IP and loopback URLs are conservatively rejected; body URLs
 are data and are never dereferenced by the pipeline.
 Event-detail enrichment and authentication-token bootstrap retain their existing
 GET transport and policies; calendar bodies are never forwarded to them.
-- `pipeline.calendar.parser.responseTransforms` for shaping split date/time fields
+
+### Date-window pagination
+
+Use `strategy: "DateWindow"` when the API takes a date range rather than a page
+number, for example a library calendar that accepts a start date and a number of
+days. The runtime requests consecutive, non-overlapping windows of `windowDays`,
+starting on today's date in `timeZone`, until `horizonDays` ahead or `endDate`,
+whichever is earlier. Each window's events are combined into one run.
+
+```json
+"fetch": {
+  "pagination": {
+    "strategy": "DateWindow",
+    "windowDays": 31,
+    "horizonDays": 180,
+    "timeZone": "America/Los_Angeles",
+    "query": {
+      "req": "{\"private\":false,\"date\":\"{start}\",\"days\":{days},\"locations\":[]}"
+    }
+  }
+}
+```
+
+`query` maps each query parameter name to a template. The runtime fills the
+template for each window, URL-encodes it, and adds it to the feed URL, replacing
+a parameter of the same name. A template can hold plain values, such as
+`"date_start": "{start}"` with `"date_end": "{end}"`, or a whole JSON value, as
+above. Brace text that is not a placeholder is sent unchanged.
+
+| Placeholder | Value |
+|---|---|
+| `{start}` | The window's first day |
+| `{end}` | The window's last day; with `endInclusive: false`, the day after it |
+| `{days}` | The number of days in the window (the last window may be shorter) |
+| `{start:MM/dd/yyyy}` | A date with its own .NET format; also `{end:...}` |
+
+| Setting | Required | Meaning |
+|---|---|---|
+| `windowDays` | Yes | Days per request, 1 to 366 |
+| `horizonDays` | Yes | Days ahead to fetch, counting today, up to 730; at least `windowDays` and at most 100 requests |
+| `timeZone` | Yes | IANA zone that decides the source's local today |
+| `query` | Yes | Parameter name to template; at least one template uses `{start}` or `{days}` |
+| `endDate` | No | Last date to fetch, `yyyy-MM-dd`, for a calendar that ends |
+| `dateFormat` | No | Default format for `{start}` and `{end}`; `yyyy-MM-dd` |
+| `endInclusive` | No | `true` (default) or `false`, as above |
+| `requestDelayMs` | No | Pause between requests, up to 5000 ms |
+
+With `method: "POST"`, string values in `jsonBody` take the same placeholders,
+for example `{"from": "{start}", "to": "{end}"}`. Filled body values are always
+strings.
+
+Behavior to plan for:
+
+- Choose `windowDays` so one response stays under the worker's response size
+  limit. A busy calendar may need 7- or 14-day windows.
+- A window with no events does not stop paging. If **every** window is empty,
+  the run fails rather than publishing nothing, which would remove the calendar.
+- An event returned by two windows is kept once.
+- Paging stops early once `maxEventsPerFetch` events are collected.
+- The unchanged-payload skip does not apply: every run fetches every window.
+- DateWindow cannot be combined with `pageParamName` or other page-number
+  settings. Unknown placeholders, such as `{today}`, are rejected.
 
 ## Literal Defaults In Mappings
 

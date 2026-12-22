@@ -343,6 +343,73 @@
     }
   ],
   "$defs": {
+    "dateWindowPagination": {
+      "type": "object",
+      "description": "Fetch consecutive, non-overlapping date windows from the source-local today until horizonDays ahead or endDate, whichever is earlier. String values in a POST jsonBody may use the same placeholders. Requires at least {start} or {days} in a template.",
+      "required": [
+        "strategy",
+        "windowDays",
+        "horizonDays",
+        "timeZone",
+        "query"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "strategy": {
+          "const": "DateWindow"
+        },
+        "windowDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 366,
+          "description": "Days per request. Keep each response under the worker's response size limit."
+        },
+        "horizonDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 730,
+          "description": "How many days ahead to fetch, counting today. Must be at least windowDays, and need at most 100 requests."
+        },
+        "endDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Optional last date to fetch (inclusive), yyyy-MM-dd."
+        },
+        "timeZone": {
+          "type": "string",
+          "minLength": 1,
+          "description": "IANA zone that decides the source's local today, such as America/Los_Angeles."
+        },
+        "dateFormat": {
+          "type": "string",
+          "minLength": 1,
+          "default": "yyyy-MM-dd",
+          "description": "Default .NET format for {start} and {end}."
+        },
+        "endInclusive": {
+          "type": "boolean",
+          "default": true,
+          "description": "true: {end} is the window's last day. false: {end} is the day after it."
+        },
+        "requestDelayMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000,
+          "default": 0,
+          "description": "Pause between window requests."
+        },
+        "query": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Template filled per window. Placeholders: {start}, {end}, {days}; dates accept a .NET format such as {start:MM/dd/yyyy}. The filled value is URL-encoded. Other brace text, such as JSON, is sent literally."
+          },
+          "description": "Query parameter name to template. A parameter of the same name already in the feed URL is replaced."
+        }
+      }
+    },
     "cancellationRule": {
       "type": "object",
       "additionalProperties": false,
@@ -762,7 +829,10 @@
           }
         },
         "pagination": {
-          "type": "object"
+          "type": "object",
+          "description": "Page-number pagination (pageParamName, totalPagesPath, defaultPageSize, pageSizeParamName) or, with strategy DateWindow, date-window pagination. DateWindow is supported on Json calendar stages.",
+          "if": { "properties": { "strategy": { "const": "DateWindow" } }, "required": ["strategy"] },
+          "then": { "$ref": "#/$defs/dateWindowPagination" }
         }
       },
       "allOf": [
