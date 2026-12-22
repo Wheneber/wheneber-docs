@@ -102,9 +102,16 @@ the metadata range fails.
   evidence, overnight ranges, DST gaps/folds, ambiguous/multiple daily schedules,
   unmatched daily clock labels and unknown formats still fail explicitly.
 
-Any unresolved occurrence fails the **entire source**: no partial success,
-sample, snapshot writes or publication. Diagnostics identify occurrence and
-category without including response bodies, headers or session identifiers.
+An unresolved occurrence is left out; it is never published with a guessed
+schedule. The rest of the source still publishes, and the run is recorded as
+**Partial** (the source shows as Degraded) with a message listing each skipped
+occurrence and its category, the first 10 by name. A skipped occurrence that
+published earlier keeps its event and snapshot rather than being removed as
+gone from the source, and it updates once its page gives readable hours. The
+adapter refetches every detail page each run, so no schema change is needed.
+When no occurrence resolves, the run still fails with `incomplete_schedule`
+and the same diagnostics. Diagnostics identify occurrence and category without
+including response bodies, headers or session identifiers.
 Community preview exposes the adapter's bounded safe schedule diagnostics;
 other public errors retain the generic error response.
 
