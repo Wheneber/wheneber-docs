@@ -16,8 +16,6 @@ JsonApi source submissions now use the v3 pipeline contract only.
 - JSON list parsing config belongs in `pipeline.calendar.parser`
 - request auth/headers/pagination belong in stage `fetch` nodes
 
-For historical v1/v2 reference material, see [JsonApi V2 JSON Schema](json-api-v2-json-schema.md).
-
 ## When To Use JsonApi
 
 Use `JsonApi` when:

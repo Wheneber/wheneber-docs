@@ -38,6 +38,7 @@ nav:
       - Source Schema JSON Schema Files: source-schemas/json-schema-files.md
       - Pipeline V3 Overview (Draft): source-schemas/v3/pipeline-overview.md
       - Shared Ingestion Schedule Policy: source-schemas/schedule-policy.md
+      - Source Event Cancellation: source-schemas/cancellation.md
       - TicketWeb WordPress Adapter: source-schemas/v3/ticketweb-adapter.md
       - Ticketmaster Venue Adapter: source-schemas/v3/ticketmaster-adapter.md
       - Clark County Saffire Adapter: source-schemas/v3/clark-saffire-adapter.md
@@ -52,16 +53,12 @@ nav:
       - Troubleshooting: source-schemas/html-lite/troubleshooting.md
     - Ics Reference:
       - Overview: source-schemas/ics.md
-      - Ics JSON Schema: source-schemas/ics.schema.json
     - Rss Reference:
       - Overview: source-schemas/rss.md
-      - Rss JSON Schema: source-schemas/rss.schema.json
     - JsonApi Reference:
       - Overview: source-schemas/json-api.md
-      - JsonApi V2 JSON Schema (Legacy): source-schemas/json-api-v2-json-schema.md
     - HtmlLite Reference:
       - Overview: source-schemas/html-lite/overview.md
-      - HtmlLite JSON Schema: source-schemas/html-lite.schema.json
       - API Workflow: source-schemas/html-lite/api-workflow.md
       - Schema Basics: source-schemas/html-lite/schema-basics.md
       - Selectors: source-schemas/html-lite/selectors.md

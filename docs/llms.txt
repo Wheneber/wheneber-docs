@@ -37,14 +37,10 @@
 
 ## Machine-readable schemaDefinition contracts (JSON Schema)
 
-These files describe the allowed shape of the inner `schemaDefinition` field for each
-source type. Use them to validate or generate a `schemaDefinition` before calling the API.
+This file describes the allowed shape of the inner `schemaDefinition` field for every
+source type (`schemaVersion` 3). Use them to validate or generate a `schemaDefinition` before calling the API.
 
-- [ICS schemaDefinition JSON Schema](https://raw.githubusercontent.com/Wheneber/wheneber-docs/main/docs/source-schemas/ics.schema.json)
-- [RSS schemaDefinition JSON Schema](https://raw.githubusercontent.com/Wheneber/wheneber-docs/main/docs/source-schemas/rss.schema.json)
 - [Pipeline V3 schemaDefinition JSON Schema](https://raw.githubusercontent.com/Wheneber/wheneber-docs/main/docs/source-schemas/v3/source-schema-v3.schema.json)
-- [JsonApi V2 schemaDefinition JSON Schema (legacy)](https://raw.githubusercontent.com/Wheneber/wheneber-docs/main/docs/source-schemas/json-api-v2.schema.json)
-- [HtmlLite schemaDefinition JSON Schema](https://raw.githubusercontent.com/Wheneber/wheneber-docs/main/docs/source-schemas/html-lite.schema.json)
 
 ## API request envelope contract (JSON Schema)
 

@@ -622,7 +622,6 @@ Authoring note:
 ```
 
 When the source splits date/time fields or exposes source timezone, place transforms in `pipeline.calendar.parser.responseTransforms`.
-For historical v1/v2 examples, see the legacy JsonApi v2 reference page.
 
 ### HtmlLite
 
@@ -858,7 +857,6 @@ See [Source Schema JSON Schema Files](json-schema-files.md).
 
 Use these as the source of truth instead:
 
-- the contributor-facing JsonApi v2 JSON Schema file for machine-readable authoring help
 - the contributor-facing source-schema JSON Schema files for machine-readable authoring help
 - the type-specific documentation on this site
 - backend contract validation and error messages

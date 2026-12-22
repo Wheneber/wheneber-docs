@@ -2,7 +2,7 @@
 
 Use `Rss` when the source publishes RSS or Atom and each item behaves like an event record.
 
-For a machine-readable authoring contract, use the contributor-facing [Rss JSON Schema](rss.schema.json).
+For a machine-readable authoring contract, use the contributor-facing [Pipeline V3 JSON Schema](v3/source-schema-v3.schema.json).
 
 ## When To Use It
 

@@ -42,11 +42,8 @@ Step 3 — Retrieve Schema Contract
 Fetch and read:
 https://raw.githubusercontent.com/Wheneber/wheneber-docs/main/docs/source-schemas/submission-request.schema.json
 
-Then fetch the type-specific contract for the selected source type:
-- Ics: https://raw.githubusercontent.com/Wheneber/wheneber-docs/main/docs/source-schemas/ics.schema.json
-- Rss: https://raw.githubusercontent.com/Wheneber/wheneber-docs/main/docs/source-schemas/rss.schema.json
-- JsonApi: https://raw.githubusercontent.com/Wheneber/wheneber-docs/main/docs/source-schemas/v3/source-schema-v3.schema.json
-- HtmlLite: https://raw.githubusercontent.com/Wheneber/wheneber-docs/main/docs/source-schemas/html-lite.schema.json
+Then fetch the schemaDefinition contract, which covers every source type:
+https://raw.githubusercontent.com/Wheneber/wheneber-docs/main/docs/source-schemas/v3/source-schema-v3.schema.json
 
 List all constraints that apply to: schemaDefinition, metadata, and required fields. Validate both the outer submission payload and the inner type-specific schemaDefinition contract.
 

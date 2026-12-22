@@ -24,11 +24,8 @@ Before execution, read:
 - [Submission Request JSON Schema](https://raw.githubusercontent.com/Wheneber/wheneber-docs/main/docs/source-schemas/submission-request.schema.json)
 - the type-specific page that matches the chosen source type (use raw GitHub URL from llms.txt)
 
-Type-specific schemaDefinition JSON Schemas:
-- [ICS schemaDefinition JSON Schema](https://raw.githubusercontent.com/Wheneber/wheneber-docs/main/docs/source-schemas/ics.schema.json)
-- [RSS schemaDefinition JSON Schema](https://raw.githubusercontent.com/Wheneber/wheneber-docs/main/docs/source-schemas/rss.schema.json)
-- [JsonApi V2 schemaDefinition JSON Schema](https://raw.githubusercontent.com/Wheneber/wheneber-docs/main/docs/source-schemas/json-api-v2.schema.json)
-- [HtmlLite schemaDefinition JSON Schema](https://raw.githubusercontent.com/Wheneber/wheneber-docs/main/docs/source-schemas/html-lite.schema.json)
+schemaDefinition JSON Schema (all source types):
+- [Pipeline V3 schemaDefinition JSON Schema](https://raw.githubusercontent.com/Wheneber/wheneber-docs/main/docs/source-schemas/v3/source-schema-v3.schema.json)
 
 ## Input Contract
 

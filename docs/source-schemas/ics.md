@@ -2,7 +2,7 @@
 
 Use `Ics` when the source publishes a valid iCalendar feed. This is usually the best option when available because the parser reads standard calendar fields directly.
 
-For a machine-readable authoring contract, use the contributor-facing [Ics JSON Schema](ics.schema.json).
+For a machine-readable authoring contract, use the contributor-facing [Pipeline V3 JSON Schema](v3/source-schema-v3.schema.json).
 
 All ingestion follows the [shared schedule policy](schedule-policy.md). A timed
 DTSTART without DTEND/DURATION receives one elapsed hour with a final description
