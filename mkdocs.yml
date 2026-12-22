@@ -39,6 +39,7 @@ nav:
       - Pipeline V3 Overview (Draft): source-schemas/v3/pipeline-overview.md
       - Shared Ingestion Schedule Policy: source-schemas/schedule-policy.md
       - Source Event Cancellation: source-schemas/cancellation.md
+      - Source Event Attendance: source-schemas/attendance.md
       - TicketWeb WordPress Adapter: source-schemas/v3/ticketweb-adapter.md
       - Ticketmaster Venue Adapter: source-schemas/v3/ticketmaster-adapter.md
       - Clark County Saffire Adapter: source-schemas/v3/clark-saffire-adapter.md

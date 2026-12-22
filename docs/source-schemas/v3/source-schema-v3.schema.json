@@ -436,6 +436,57 @@
         }
       }
     },
+    "attendanceMode": {
+      "type": "string",
+      "enum": ["Online", "InPerson", "Hybrid"],
+      "description": "Online: never geocoded; the event shows \"Online\" with no venue or map pin. InPerson: geocoded for the map and never treated as online, even when the location text mentions online. Hybrid: geocoded and offered both ways."
+    },
+    "attendanceRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "description": "How a mapped field states whether a source event is online, in person or hybrid. Exact values are checked first, then patterns in order, then default. A configured mode is reapplied on every run, so it also corrects events published earlier. Without values or patterns, the field is read as a mode name itself (online, in-person, hybrid). Events left unmatched with an Auto default keep the inferred mode: an online word in the location (online, virtual, remote, webinar, livestream) means Online unless a venue geocodes, which makes it Hybrid.",
+      "properties": {
+        "field": {
+          "type": "string",
+          "minLength": 1,
+          "default": "attendanceMode",
+          "description": "Mapped field to read, including computed response-transform fields. Defaults to the attendanceMode mapping."
+        },
+        "values": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "minLength": 1 },
+          "additionalProperties": { "$ref": "#/$defs/attendanceMode" },
+          "description": "Exact source values (case-insensitive, trimmed) mapped to a mode, e.g. { \"Online\": \"Online\" }."
+        },
+        "patterns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["pattern", "mode"],
+            "properties": {
+              "pattern": {
+                "type": "string",
+                "minLength": 1,
+                "format": "regex",
+                "description": ".NET regular expression matched against the field text (250 ms timeout)."
+              },
+              "mode": { "$ref": "#/$defs/attendanceMode" }
+            }
+          },
+          "description": "Patterns tried in order after values; the first match wins."
+        },
+        "default": {
+          "type": "string",
+          "enum": ["Auto", "Online", "InPerson", "Hybrid"],
+          "default": "Auto",
+          "description": "Mode for events no value or pattern matches, including an empty field. Auto keeps the inferred mode."
+        }
+      }
+    },
     "pipeline": {
       "type": "object",
       "additionalProperties": false,
@@ -471,6 +522,9 @@
           "properties": {
             "cancellation": {
               "$ref": "#/$defs/cancellationRule"
+            },
+            "attendance": {
+              "$ref": "#/$defs/attendanceRule"
             }
           }
         }
