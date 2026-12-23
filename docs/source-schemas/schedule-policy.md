@@ -44,6 +44,10 @@ disclaimer. An explicitly published midnight timestamp is a clock, not date-only
   exclusive when later than the start date; equal generic date-only bounds
   name one local calendar day, not a zero-hour event. ICS DTEND retains its
   RFC exclusive meaning without this generic date-range shorthand.
+- A JsonApi `allDay` mapping that reads true makes an event all-day even when
+  the publisher sends clocks. It covers the start's local date through the
+  end's, with an end at local midnight exclusive (see
+  [JsonApi all-day flag](json-api.md#all-day-flag)).
 - Existing explicit all-day bounds are preserved, including EventON's inclusive
   Unix end and Tockify's publisher-provided zero/long durations. This change does
   not shift legitimate publisher ends.

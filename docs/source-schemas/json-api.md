@@ -238,6 +238,35 @@ Precedence note:
 }
 ```
 
+## All-Day Flag
+
+Some APIs send all-day events with clock times. The Events Calendar for
+WordPress, for example, sends `2026-12-24 00:00:00` to `2026-12-25 23:59:59`
+with `"all_day": true`. Without help, those publish as timed events. Map the
+flag to `allDay`:
+
+```json
+"mappings": {
+  "title": "$.title",
+  "startTime": "$.start_date",
+  "endTime": "$.end_date",
+  "timeZone": "$.timezone",
+  "allDay": "$.all_day"
+}
+```
+
+When `allDay` is `true`, `1`, `yes` or `y` (any case), the event is all-day and
+its clocks are ignored:
+
+- It starts at local midnight of the start's date in `timeZone`.
+- It runs through the end's local date. An end at exactly local midnight is
+  exclusive, so `2026-12-26 00:00:00` ends after December 25. Any later clock
+  includes that day, so `2026-12-25 23:59:59` also ends after December 25.
+- With no end, or an end on or before the start date, it is one day.
+
+Any other value, or no `allDay` mapping, keeps the usual rule: an event is
+all-day only when its start has no clock.
+
 ## Validation Notes
 
 - `schemaVersion` must be `3`
